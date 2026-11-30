@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class Label;
 class ScrollView;
 }
@@ -23,7 +23,7 @@ class EventLine;
 
 // Days side by side over the hours, the week view with seven and the day
 // view with one: all-day events in a strip on top, timed ones as blocks.
-class TimeGridView : public cutefish::ui::View
+class TimeGridView : public titanium::ui::View
 {
 public:
     static constexpr double Gutter = 56;
@@ -57,7 +57,7 @@ public:
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(titanium::ui::Painter& painter) override;
 
 private:
     class Canvas;
@@ -75,12 +75,12 @@ private:
     DayLayout m_layout;
 
     std::vector<Header*> m_headers;
-    cutefish::ui::Label* m_allDayLabel;
+    titanium::ui::Label* m_allDayLabel;
     Strip* m_strip;
-    cutefish::ui::ScrollView* m_scroll;
+    titanium::ui::ScrollView* m_scroll;
     Canvas* m_canvas;
     std::vector<EventLine*> m_bars;
-    std::vector<cutefish::ui::Label*> m_more;
+    std::vector<titanium::ui::Label*> m_more;
     std::vector<EventBlock*> m_blocks;
 
     std::string m_dragKey;
@@ -90,6 +90,6 @@ private:
     int m_resizeMinutes = 0;
     std::optional<double> m_pendingScroll;
 
-    cutefish::base::Timer m_nowTimer;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    titanium::base::Timer m_nowTimer;
+    std::vector<titanium::base::Subscription> m_subscriptions;
 };

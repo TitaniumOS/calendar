@@ -10,9 +10,9 @@
 
 std::string documentsDirectory()
 {
-    const std::string home = cutefish::base::paths::home();
+    const std::string home = titanium::base::paths::home();
     const std::optional<std::string> contents =
-        cutefish::base::file::read(cutefish::base::paths::configHome() + "/user-dirs.dirs");
+        titanium::base::file::read(titanium::base::paths::configHome() + "/user-dirs.dirs");
     if (contents) {
         std::istringstream lines(*contents);
         std::string line;

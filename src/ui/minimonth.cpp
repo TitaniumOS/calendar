@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 MiniMonth::MiniMonth(CalendarModel* model)
     : m_model(model)

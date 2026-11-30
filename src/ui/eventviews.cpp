@@ -13,10 +13,10 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using namespace titanium::ui;
+using titanium::i18n::format;
+using titanium::i18n::tr;
+using titanium::i18n::trn;
 
 static std::string titleOf(const EventItem& item)
 {

@@ -21,7 +21,7 @@
 #include <utility>
 #include <vector>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 using CalendarsTest = Scenario;
 

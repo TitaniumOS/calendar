@@ -5,7 +5,7 @@
 
 #include <ui/theme.h>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 void addCalendarColors(ColorMixer& mixer, const Theme& theme)
 {

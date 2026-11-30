@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class Label;
 }
 
@@ -22,7 +22,7 @@ class MoreLabel;
 
 // Six weeks around the current month: events that last a day or more as bars
 // across their days, timed ones as lines under them.
-class MonthView : public cutefish::ui::View
+class MonthView : public titanium::ui::View
 {
 public:
     static constexpr double HeaderHeight = 30;
@@ -37,16 +37,16 @@ public:
 
     Date gridStart() const;
     // The day under a point of the view, or none outside the grid.
-    std::optional<Date> dateAt(cutefish::ui::PointF point) const;
+    std::optional<Date> dateAt(titanium::ui::PointF point) const;
 
     bool acceptsPointer() const override { return true; }
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
-    void pointerPress(const cutefish::ui::PointerEvent& event) override;
-    void pointerRelease(const cutefish::ui::PointerEvent& event) override;
-    bool scroll(const cutefish::ui::ScrollEvent& event) override;
+    void paint(titanium::ui::Painter& painter) override;
+    void pointerPress(const titanium::ui::PointerEvent& event) override;
+    void pointerRelease(const titanium::ui::PointerEvent& event) override;
+    bool scroll(const titanium::ui::ScrollEvent& event) override;
 
 private:
     double gutter() const;
@@ -62,9 +62,9 @@ private:
     bool m_live = false;
     std::string m_laidOutKey;
     MonthLayout m_layout;
-    std::vector<cutefish::ui::Label*> m_weekdays;
-    std::vector<cutefish::ui::Label*> m_days;
-    std::vector<cutefish::ui::Label*> m_weekNumbers;
+    std::vector<titanium::ui::Label*> m_weekdays;
+    std::vector<titanium::ui::Label*> m_days;
+    std::vector<titanium::ui::Label*> m_weekNumbers;
     std::vector<EventLine*> m_bars;
     std::vector<MoreLabel*> m_more;
     // Where a dragged event would land.
@@ -74,7 +74,7 @@ private:
     // A wheel step or a touchpad swipe turns the month.
     double m_travel = 0;
     bool m_spent = false;
-    cutefish::base::Timer m_settle;
+    titanium::base::Timer m_settle;
 
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<titanium::base::Subscription> m_subscriptions;
 };

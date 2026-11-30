@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(cutefish-calendar VERSION 1.0 LANGUAGES CXX)
+project(titanium-calendar VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 include(CTest)
 
-find_package(CutefishToolkit REQUIRED)
+find_package(TitaniumToolkit REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBICAL REQUIRED IMPORTED_TARGET libical)
 pkg_check_modules(ICU REQUIRED IMPORTED_TARGET icu-uc icu-i18n)
@@ -34,7 +34,7 @@ add_library(calendar-core STATIC
     src/uuid.cpp
 )
 target_include_directories(calendar-core PUBLIC src)
-target_link_libraries(calendar-core PUBLIC Cutefish::ToolkitBase PkgConfig::LIBICAL PkgConfig::ICU PkgConfig::CURL)
+target_link_libraries(calendar-core PUBLIC Titanium::ToolkitBase PkgConfig::LIBICAL PkgConfig::ICU PkgConfig::CURL)
 
 add_library(calendar-ui STATIC
     src/ui/calendarroot.cpp
@@ -52,24 +52,24 @@ add_library(calendar-ui STATIC
     src/ui/timegridview.cpp
     src/ui/yearview.cpp
 )
-target_link_libraries(calendar-ui PUBLIC calendar-core Cutefish::Toolkit)
+target_link_libraries(calendar-ui PUBLIC calendar-core Titanium::Toolkit)
 
-add_executable(cutefish-calendar src/main.cpp)
-target_compile_definitions(cutefish-calendar PRIVATE CALENDAR_VERSION="${PROJECT_VERSION}")
-target_link_libraries(cutefish-calendar PRIVATE calendar-ui)
+add_executable(titanium-calendar src/main.cpp)
+target_compile_definitions(titanium-calendar PRIVATE CALENDAR_VERSION="${PROJECT_VERSION}")
+target_link_libraries(titanium-calendar PRIVATE calendar-ui)
 
-add_executable(cutefish-calendar-reminders
+add_executable(titanium-calendar-reminders
     src/remindersmain.cpp
     src/reminderservice.cpp
 )
-target_link_libraries(cutefish-calendar-reminders PRIVATE calendar-core)
+target_link_libraries(titanium-calendar-reminders PRIVATE calendar-core)
 
-install(TARGETS cutefish-calendar cutefish-calendar-reminders RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS titanium-calendar titanium-calendar-reminders RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-cutefish_add_translations(cutefish-calendar SOURCES src
-                          DESKTOP_FILES cutefish-calendar.desktop cutefish-calendar-reminders.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cutefish-calendar.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cutefish-calendar-reminders.desktop
+titanium_add_translations(titanium-calendar SOURCES src
+                          DESKTOP_FILES titanium-calendar.desktop titanium-calendar-reminders.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-calendar.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-calendar-reminders.desktop
         DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/autostart)
 
 if(BUILD_TESTING)

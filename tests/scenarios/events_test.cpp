@@ -13,7 +13,7 @@
 
 #include <string>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 using EventsTest = Scenario;
 

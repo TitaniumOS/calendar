@@ -13,24 +13,24 @@
 
 int main()
 {
-    cutefish::base::Locale::setProcessLocale();
-    cutefish::i18n::setDomain("cutefish-calendar");
-    cutefish::base::EventLoop loop;
-    cutefish::base::dbus::Connection* bus = cutefish::base::dbus::Connection::session(&loop);
-    if (!bus || !bus->requestName("org.cutefish.CalendarReminders"))
+    titanium::base::Locale::setProcessLocale();
+    titanium::i18n::setDomain("titanium-calendar");
+    titanium::base::EventLoop loop;
+    titanium::base::dbus::Connection* bus = titanium::base::dbus::Connection::session(&loop);
+    if (!bus || !bus->requestName("org.titanium.CalendarReminders"))
         return 0;
 
-    cutefish::base::SessionLanguage language(bus);
+    titanium::base::SessionLanguage language(bus);
     CalendarStore store;
     ReminderService service(&store, bus);
 
     // A wake from suspend checks at once rather than when the timer, which
     // stood still meanwhile, runs out.
-    cutefish::base::dbus::Match sleep;
-    if (cutefish::base::dbus::Connection* system = cutefish::base::dbus::Connection::system(&loop)) {
-        cutefish::base::dbus::Proxy login(system, "org.freedesktop.login1", "/org/freedesktop/login1",
+    titanium::base::dbus::Match sleep;
+    if (titanium::base::dbus::Connection* system = titanium::base::dbus::Connection::system(&loop)) {
+        titanium::base::dbus::Proxy login(system, "org.freedesktop.login1", "/org/freedesktop/login1",
                                           "org.freedesktop.login1.Manager");
-        sleep = login.onSignal("PrepareForSleep", [&service](const cutefish::base::dbus::Message& message) {
+        sleep = login.onSignal("PrepareForSleep", [&service](const titanium::base::dbus::Message& message) {
             bool sleeping = true;
             if (message.read(sleeping) && !sleeping)
                 service.check();

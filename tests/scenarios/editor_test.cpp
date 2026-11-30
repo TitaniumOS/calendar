@@ -16,7 +16,7 @@
 #include <string>
 #include <vector>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 using EditorTest = Scenario;
 

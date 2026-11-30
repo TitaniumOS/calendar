@@ -10,15 +10,15 @@
 // The calendar's own colours, after the toolkit's; colors.cpp gives them
 // for each theme. Events keep their calendars' colours.
 enum class CalendarColor : uint16_t {
-    WeekendColumn = uint16_t(cutefish::ui::ColorId::ApplicationFirst),
+    WeekendColumn = uint16_t(titanium::ui::ColorId::ApplicationFirst),
     SelectedDay,
     MiniMonthRange,
     MiniMonthSelected,
     SearchResultSelected,
 };
 
-void addCalendarColors(cutefish::ui::ColorMixer& mixer, const cutefish::ui::Theme& theme);
+void addCalendarColors(titanium::ui::ColorMixer& mixer, const titanium::ui::Theme& theme);
 
 // Added before main by every program that names one of the colours.
 [[maybe_unused]] inline const bool calendarColorsAdded =
-    (cutefish::ui::ColorProvider::addMixer(addCalendarColors), true);
+    (titanium::ui::ColorProvider::addMixer(addCalendarColors), true);

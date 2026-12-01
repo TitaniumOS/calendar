@@ -72,6 +72,10 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-calendar.desktop DESTINATION 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-calendar-reminders.desktop
         DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/autostart)
 
+# The application's AppStream metainfo, so the software catalog
+# (the App Store) describes it.
+install(FILES org.titanium.calendar.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+
 if(BUILD_TESTING)
     find_package(GTest REQUIRED)
     add_subdirectory(tests)
